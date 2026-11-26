@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink: #14251f;
+    --muted: #66736f;
+    --paper: #f7f8f5;
+    --surface: #ffffff;
+    --line: #dfe6e1;
+    --forest: #17624d;
+    --forest-deep: #0e3f33;
+    --mint: #dcefe7;
+    --ochre: #c98535;
+    --danger: #b94b45;
+  }
+
+  html { background: var(--paper); }
+  body {
+    @apply antialiased;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+  }
+  h1, h2, h3, h4 { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.02em; }
+  button, input, textarea, select { font: inherit; }
+  ::selection { background: var(--mint); color: var(--forest-deep); }
+}
+
+@layer components {
+  .app-surface { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 28px rgba(20, 37, 31, 0.045); }
+  .eyebrow { color: var(--forest); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .focus-ring { @apply focus:outline-none focus:ring-2 focus:ring-emerald-700/30 focus:border-emerald-700; }
+}
+
+/* Shared polish for existing page-local Tailwind markup. */
+.app-surface input, .app-surface textarea, .app-surface select,
+input.border, textarea.border, select.border { border-color: var(--line); background: #fcfdfb; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--forest) !important; box-shadow: 0 0 0 3px rgba(23, 98, 77, .12); }
+.shadow-sm { box-shadow: 0 8px 22px rgba(20, 37, 31, .045) !important; }
+.bg-blue-600 { background-color: var(--forest) !important; }
+.hover\\:bg-blue-700:hover { background-color: var(--forest-deep) !important; }
+.text-blue-700, .text-blue-600 { color: var(--forest) !important; }
+.border-blue-600 { border-color: var(--forest) !important; }
+
+@media (max-width: 767px) {
+  .app-main { padding: 1rem !important; }
+  .app-sidebar { width: 100%; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .app-sidebar nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; padding: .65rem; }
+  .app-sidebar nav a { justify-content: center; padding: .55rem .35rem; font-size: .7rem; }
+  .app-sidebar nav a svg { width: 1rem; height: 1rem; }
+  .app-sidebar .sidebar-brand { height: 3.75rem; }
+  .app-frame { display: block !important; height: auto !important; min-height: 100dvh; }
+  .app-frame > div { overflow: visible !important; }
+  .app-navbar { position: sticky; top: 0; z-index: 10; }
+  table { min-width: 620px; }
+  .overflow-hidden:has(table) { overflow-x: auto; }
+}

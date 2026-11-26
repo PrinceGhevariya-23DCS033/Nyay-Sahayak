@@ -1,0 +1,12 @@
+from app.core.config import get_settings
+
+settings = get_settings()
+
+EMBEDDING_MODEL = settings.HF_EMBEDDING_MODEL
+RERANKER_MODEL = settings.HF_RERANKER_MODEL
+LLM_MODEL = settings.HF_LLM_MODEL
+LLM_FALLBACK = settings.HF_LLM_FALLBACK_MODEL
+LOCAL_LLM = settings.LOCAL_FALLBACK_MODEL
+MAX_INPUT = settings.MAX_INPUT_TOKENS
+MAX_OUTPUT = settings.MAX_OUTPUT_TOKENS
+CACHE_TTL = settings.LLM_CACHE_TTL_SECONDS

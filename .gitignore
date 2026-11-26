@@ -1,0 +1,9 @@
+# Ignore environment files
+*.env
+*.venv
+
+
+# Ignore uploads folder
+uploads/
+.agents/
+frontend/node_modules/
